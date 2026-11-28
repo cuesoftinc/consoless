@@ -13,15 +13,14 @@ button signs in a local test user.
 
 ```bash
 git clone https://github.com/cuesoftinc/consoless
-cd consoless && docker compose up --build -d
+cd consoless && make up
 ```
 
-Open `http://localhost:3000`. `make up` runs the same command, and
-`make down` stops the stack. Without Docker:
+Open `http://localhost:3000`. `make down` stops the stack. Without Docker:
 
 ```bash
 git clone https://github.com/cuesoftinc/consoless
-cd consoless/web && npm ci && NEXT_PUBLIC_TEST_MODE=true npm run dev
+cd consoless && make web-dev
 ```
 
 What this gives you today:

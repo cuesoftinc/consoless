@@ -77,7 +77,7 @@ See the [system design](docs/system-design.md) for services, data ownership, flo
 
 ```bash
 git clone https://github.com/cuesoftinc/consoless.git
-cd consoless && docker compose up --build -d
+cd consoless && make up
 ```
 
 Open `http://localhost:3000`. The stack is the web app in TEST_MODE for now; the engine and the services join the same file as they are built.
@@ -86,9 +86,7 @@ Open `http://localhost:3000`. The stack is the web app in TEST_MODE for now; the
 
 ```bash
 git clone https://github.com/cuesoftinc/consoless.git
-cd consoless/web
-npm ci
-NEXT_PUBLIC_TEST_MODE=true npm run dev
+cd consoless && make web-dev
 ```
 
 Open `http://localhost:3000` and choose Sign in. In TEST_MODE, "Continue with Google" signs you in as a local test user without contacting Google.
@@ -96,11 +94,7 @@ Open `http://localhost:3000` and choose Sign in. In TEST_MODE, "Continue with Go
 ### Test
 
 ```bash
-cd web
-npm run lint
-npm run typecheck
-npm test
-npm run test:e2e
+make web-verify
 ```
 
 ---

@@ -12,9 +12,7 @@ an in-app mock server and signs you in as a local test user.
 
 ```bash
 git clone https://github.com/cuesoftinc/consoless.git
-cd consoless/web
-npm ci
-NEXT_PUBLIC_TEST_MODE=true npm run dev
+cd consoless && make web-dev
 ```
 
 Open `http://localhost:3000` and choose Sign in. "Continue with Google"
@@ -45,15 +43,11 @@ Never commit secrets. Configuration comes from environment variables;
 
 ## Checks
 
-Run these from `web/` before opening a pull request. CI runs the same set.
-
-```bash
-npm run lint         # prettier, eslint and the layer boundary check
-npm run typecheck
-npm test             # unit and integration tests (Vitest)
-npm run build
-npm run test:e2e     # Playwright, against the TEST_MODE app
-```
+Run `make web-verify` before opening a pull request. CI runs the same set:
+`npm run lint` (prettier, eslint and the layer boundary check),
+`npm run typecheck`, `npm test` (unit and integration tests with Vitest),
+`npm run build` and `npm run test:e2e` (Playwright, against the TEST_MODE app).
+Each is also run on its own from `web/`.
 
 `POST /api/mock/v1/testing/reset` re-seeds the mock server. The mock keeps
 state per signed-in user, so journeys that change data do not affect each
@@ -71,7 +65,7 @@ its braces do not balance.
 ## Docker
 
 ```bash
-docker compose up --build -d   # or: make up
+make up
 ```
 
 This builds `web/Dockerfile` in TEST_MODE and serves the app on port 3000.
