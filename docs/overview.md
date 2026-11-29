@@ -6,6 +6,8 @@ screen", pick a console style, and play the result in your browser. Each
 follow-up message edits the same game and saves a new version. Finished
 games can be published to a public link, played by anyone and remixed.
 
+**Where it stands today:** this is the plan, and the web app is a demo on a mock API. Prompts are not turned into real games yet, playing in the browser is not live, and nothing is published to a real public link; see [Where things stand](#where-things-stand).
+
 The platform has two layers:
 
 - **An open-source game engine** (MIT): a TypeScript runtime, one game
