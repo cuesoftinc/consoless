@@ -4,6 +4,8 @@
 
 Consoless is an open-source platform where anyone can make a game by describing it. You type "a falling-block puzzle on a handheld with a green screen", pick a look, and play the result in your browser within minutes. Each follow-up message ("make the blocks fall faster", "switch to an arcade cabinet") edits the same game and saves a new version. Finished games can be published to a public link, played by anyone and remixed.
 
+**Where it stands today:** this is the plan, and the hosted web app is a demo on a mock API. Prompts are not turned into real games yet, playing in the browser is not live, and nothing is published to a real public link; see [Where things stand](#where-things-stand).
+
 The platform has two layers:
 
 - **An open-source game engine** (MIT): a TypeScript runtime, one game format and console styles defined as data. Every generated game is written against it, so you can read the code, change it and keep building locally.
