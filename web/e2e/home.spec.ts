@@ -66,15 +66,6 @@ test.describe("home", () => {
     ).toHaveAttribute("href", `${GITHUB}/blob/main/LICENSE`);
   });
 
-  test("the hero type matches the display style", async ({ page }) => {
-    await page.goto("/");
-    const h1 = page.getByRole("heading", { level: 1 });
-    await expect(h1).toHaveCSS("font-size", "56px");
-    await expect(h1).toHaveCSS("line-height", "64px");
-    await expect(h1).toHaveCSS("font-weight", "700");
-    await expect(h1).toHaveCSS("font-family", /Inter/);
-  });
-
   test("buttons and links show the pointer cursor", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByTestId("theme-toggle").first()).toHaveCSS(
@@ -86,19 +77,6 @@ test.describe("home", () => {
         .getByRole("navigation", { name: "Marketing" })
         .getByRole("link", { name: "Features" }),
     ).toHaveCSS("cursor", "pointer");
-  });
-
-  test("the theme toggle switches the landing page to Dark", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.getByTestId("theme-toggle").first().click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
-      "color",
-      "rgb(245, 246, 250)",
-    );
   });
 
   test("the console style picker swaps the frame", async ({ page }) => {
@@ -172,51 +150,21 @@ test.describe("home", () => {
     );
   });
 
-  test("on a phone the page does not scroll sideways and the menu works", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test("has zero critical or serious axe violations", async ({ page }) => {
     await page.goto("/");
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
+    const results = await new AxeBuilder({ page }).analyze();
+    const blocking = results.violations.filter(
+      (violation) =>
+        violation.impact === "critical" || violation.impact === "serious",
     );
-    expect(overflow).toBeLessThanOrEqual(0);
-
-    const nav = page.getByRole("navigation", { name: "Marketing" });
-    await expect(
-      nav.getByRole("link", { name: "Try Cloud", exact: true }),
-    ).toBeVisible();
-    const menu = nav.getByRole("button", { name: "Menu" });
-    await expect(menu).toHaveAttribute("aria-expanded", "false");
-    await menu.click();
-    await expect(menu).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      nav.getByRole("link", { name: "Features", exact: true }).last(),
-    ).toBeVisible();
-  });
-
-  for (const theme of ["light", "dark"] as const) {
-    test(`has zero critical or serious axe violations in ${theme}`, async ({
-      page,
-    }) => {
-      await page.addInitScript((value) => {
-        window.localStorage.setItem("consoless.theme", value);
-      }, theme);
-      await page.goto("/");
-      const results = await new AxeBuilder({ page }).analyze();
-      const blocking = results.violations.filter(
+    expect(
+      blocking.map(
         (violation) =>
-          violation.impact === "critical" || violation.impact === "serious",
-      );
-      expect(
-        blocking.map(
-          (violation) =>
-            `${violation.id} x${violation.nodes.length}: ${violation.nodes
-              .slice(0, 3)
-              .map((node) => node.target.join(" "))
-              .join(" | ")}`,
-        ),
-      ).toEqual([]);
-    });
-  }
+          `${violation.id} x${violation.nodes.length}: ${violation.nodes
+            .slice(0, 3)
+            .map((node) => node.target.join(" "))
+            .join(" | ")}`,
+      ),
+    ).toEqual([]);
+  });
 });

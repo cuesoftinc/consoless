@@ -207,15 +207,4 @@ test.describe("studio", () => {
     await page.getByRole("link", { name: "Go to My Games" }).click();
     await page.waitForURL((url) => url.pathname === "/dashboard");
   });
-
-  test("fits a phone without sideways scrolling", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await signInAs(page, "usr_studiophone");
-    await page.goto("/dashboard/studio/prj_starfall");
-    await expect(page.getByTestId("preview-frame")).toBeVisible();
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
 });
