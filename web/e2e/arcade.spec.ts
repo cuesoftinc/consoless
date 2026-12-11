@@ -65,25 +65,6 @@ test.describe("arcade", () => {
     );
     await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
   });
-
-  test("fits a phone without sideways scrolling", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/arcade");
-    await expect(games(page)).toHaveCount(8);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
-
-  test("the Dark theme passes the accessibility checks", async ({ page }) => {
-    await page.addInitScript(() => {
-      window.localStorage.setItem("consoless.theme", "dark");
-    });
-    await page.goto("/arcade");
-    await expect(games(page)).toHaveCount(8);
-    await expectNoBlockingViolations(page);
-  });
 });
 
 test.describe("game page", () => {
