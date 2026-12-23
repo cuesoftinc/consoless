@@ -1,15 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-async function expectNoCriticalViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).analyze();
-  const critical = results.violations.filter(
-    (violation) => violation.impact === "critical",
-  );
-  expect(
-    critical.map((violation) => `${violation.id} x${violation.nodes.length}`),
-  ).toEqual([]);
-}
+import { expectNoViolations } from "./axe";
 
 async function signIn(page: Page): Promise<void> {
   await page.goto("/signin");
@@ -25,7 +16,7 @@ test("home renders and has zero critical axe violations", async ({ page }) => {
       name: "Describe it. Play it. Share it.",
     }),
   ).toBeVisible();
-  await expectNoCriticalViolations(page);
+  await expectNoViolations(page, ["critical"]);
 });
 
 test("the dashboard sends signed-out visitors to sign in", async ({ page }) => {
@@ -53,6 +44,6 @@ for (const route of dashboardRoutes) {
       page.getByRole("heading", { level: 1, name: route.heading }),
     ).toBeVisible();
     await expect(page.getByRole("navigation", { name: "App" })).toBeVisible();
-    await expectNoCriticalViolations(page);
+    await expectNoViolations(page, ["critical"]);
   });
 }

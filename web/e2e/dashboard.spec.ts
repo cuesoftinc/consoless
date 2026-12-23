@@ -1,5 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+
+import { expectNoViolations } from "./axe";
 
 /**
  * The mock server keeps state per user id, so each journey signs in as its
@@ -19,23 +20,6 @@ async function signInAs(page: Page, userId: string): Promise<void> {
   await page.waitForURL("**/dashboard");
 }
 
-async function expectNoBlockingViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).analyze();
-  const blocking = results.violations.filter(
-    (violation) =>
-      violation.impact === "critical" || violation.impact === "serious",
-  );
-  expect(
-    blocking.map(
-      (violation) =>
-        `${violation.id} x${violation.nodes.length}: ${violation.nodes
-          .slice(0, 3)
-          .map((node) => node.target.join(" "))
-          .join(" | ")}`,
-    ),
-  ).toEqual([]);
-}
-
 const card = (page: Page, title: string) =>
   page.getByRole("article", { name: title });
 
@@ -47,7 +31,7 @@ test.describe("age check", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "One quick check" }),
     ).toBeVisible();
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
 
     await page.getByRole("button", { name: "I am 16 or older" }).click();
     await expect(
@@ -90,7 +74,7 @@ test.describe("my games", () => {
     await expect(card(page, "Coin Canyon")).toContainText("In review");
     await expect(card(page, "Starfall Patrol")).toContainText("Draft");
     await expect(card(page, "Kart Draft")).toContainText("Not approved");
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
   });
 
   test("renames a game", async ({ page }) => {
@@ -127,7 +111,7 @@ test.describe("my games", () => {
     const dialog = page.getByRole("dialog", { name: "Delete this game?" });
     const confirm = dialog.getByRole("button", { name: "Delete game" });
     await expect(confirm).toBeDisabled();
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
 
     await dialog.getByLabel("Type delete to confirm").fill("delete");
     await confirm.click();
@@ -159,7 +143,7 @@ test.describe("settings", () => {
     await expect(page.getByRole("menu", { name: "Account" })).toContainText(
       "Ada Lovelace",
     );
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
   });
 
   test("the tabs are routes", async ({ page }) => {
