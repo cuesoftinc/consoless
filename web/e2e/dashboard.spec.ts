@@ -138,6 +138,8 @@ test.describe("settings", () => {
     await page.getByLabel("Display name").fill("Ada Lovelace");
     await page.getByRole("button", { name: "Save" }).click();
     await expect(page.getByText("Profile saved.")).toBeVisible();
+    // Scan while the toast shows: its text once failed contrast in the light theme.
+    await expectNoViolations(page);
 
     await page.getByRole("button", { name: "Account menu" }).click();
     await expect(page.getByRole("menu", { name: "Account" })).toContainText(
