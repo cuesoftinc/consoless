@@ -1,5 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+import { expectNoViolations } from "./axe";
 
 const GALLERY = "/dev/components";
 
@@ -18,19 +19,6 @@ test.describe("component gallery", () => {
 
   test("has zero critical or serious axe violations", async ({ page }) => {
     await page.goto(GALLERY);
-    const results = await new AxeBuilder({ page }).analyze();
-    const blocking = results.violations.filter(
-      (violation) =>
-        violation.impact === "critical" || violation.impact === "serious",
-    );
-    expect(
-      blocking.map(
-        (violation) =>
-          `${violation.id} x${violation.nodes.length}: ${violation.nodes
-            .slice(0, 3)
-            .map((node) => node.target.join(" "))
-            .join(" | ")}`,
-      ),
-    ).toEqual([]);
+    await expectNoViolations(page);
   });
 });

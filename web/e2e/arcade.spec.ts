@@ -1,22 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-async function expectNoBlockingViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).analyze();
-  const blocking = results.violations.filter(
-    (violation) =>
-      violation.impact === "critical" || violation.impact === "serious",
-  );
-  expect(
-    blocking.map(
-      (violation) =>
-        `${violation.id} x${violation.nodes.length}: ${violation.nodes
-          .slice(0, 3)
-          .map((node) => node.target.join(" "))
-          .join(" | ")}`,
-    ),
-  ).toEqual([]);
-}
+import { expectNoViolations } from "./axe";
 
 async function signInAs(page: Page, userId: string): Promise<void> {
   await page.request.post("/api/mock/v1/testing/reset", {
@@ -42,7 +26,7 @@ test.describe("arcade", () => {
     await expect(games(page).first()).toContainText("Neon Stack");
     await expect(games(page).first()).toContainText("by Player One");
     await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
   });
 
   test("search and the style filter narrow the list", async ({ page }) => {
@@ -84,7 +68,7 @@ test.describe("game page", () => {
     await expect(board.getByRole("listitem")).toHaveCount(4);
     await expect(board.getByRole("listitem").first()).toContainText("Mei");
     await expect(board.getByRole("listitem").first()).toContainText("48,200");
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
   });
 
   test("a remix credits the original and links to it", async ({ page }) => {
@@ -115,7 +99,7 @@ test.describe("game page", () => {
     await page.getByRole("button", { name: "Share" }).click();
     const dialog = page.getByRole("dialog", { name: "Share Coin Run" });
     await expect(dialog.getByLabel("Link")).toHaveValue(/\/arcade\/coin-run$/);
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
     await dialog.getByRole("button", { name: "Copy link" }).click();
     await expect(
       dialog.getByRole("button", { name: "Link copied" }),

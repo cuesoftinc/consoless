@@ -1,22 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-async function expectNoBlockingViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).analyze();
-  const blocking = results.violations.filter(
-    (violation) =>
-      violation.impact === "critical" || violation.impact === "serious",
-  );
-  expect(
-    blocking.map(
-      (violation) =>
-        `${violation.id} x${violation.nodes.length}: ${violation.nodes
-          .slice(0, 3)
-          .map((node) => node.target.join(" "))
-          .join(" | ")}`,
-    ),
-  ).toEqual([]);
-}
+import { expectNoViolations } from "./axe";
 
 async function signInAs(page: Page, userId: string): Promise<void> {
   await page.request.post("/api/mock/v1/testing/reset", {
@@ -40,7 +24,7 @@ test.describe("studio", () => {
     await signInAs(page, "usr_make");
     await page.getByRole("link", { name: "New game" }).click();
     await page.waitForURL("**/dashboard/studio/new");
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
 
     await page.getByRole("radio", { name: /8-bit/ }).click();
     await page
@@ -61,7 +45,7 @@ test.describe("studio", () => {
     await expect(
       page.getByRole("list", { name: "Versions" }).getByRole("listitem"),
     ).toHaveCount(1);
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
 
     await prompt(page).fill("Add a second level");
     await prompt(page).press("Enter");
@@ -163,7 +147,7 @@ test.describe("studio", () => {
     await page.getByRole("tab", { name: "Code" }).click();
     const code = page.getByRole("textbox", { name: "Code" });
     await expect(code).toHaveValue(/defineGame/);
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
 
     await code.fill("export default {\n  speed: 9,\n");
     await page.getByRole("button", { name: "Save" }).click();
@@ -193,7 +177,7 @@ test.describe("studio", () => {
     const dialog = page.getByRole("dialog", {
       name: "Publish Starfall Patrol?",
     });
-    await expectNoBlockingViolations(page);
+    await expectNoViolations(page);
     await dialog.getByRole("button", { name: "Send for review" }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByText(/This game is in review/)).toBeVisible();

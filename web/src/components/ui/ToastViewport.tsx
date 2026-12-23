@@ -44,13 +44,13 @@ const ToastViewport: React.FC = () => {
           className={`pointer-events-auto w-80 flex items-start gap-3 p-4 rounded-xl border shadow-[0_0_15px_color-mix(in_oklab,var(--black)_30%,transparent)] backdrop-blur-md animate-slide-in ${getBorderColor(toast.type)}`}
         >
           <div className="mt-0.5">{getIcon(toast.type)}</div>
-          <p className="flex-1 text-sm font-bold text-white leading-tight">
+          <p className="flex-1 text-sm font-bold text-text-primary leading-tight">
             {toast.message}
           </p>
           <button
             onClick={() => onDismiss(toast.id)}
             aria-label="Dismiss Notification"
-            className="text-gray-400 hover:text-white"
+            className="text-text-muted hover:text-text-primary"
           >
             <X className="w-4 h-4" />
           </button>
