@@ -11,23 +11,23 @@ const STEPS = [
   {
     icon: Gamepad2,
     title: "Play it",
-    body: "We write the game against the open-source engine, check that it runs and load it in your browser.",
+    body: "We will write the game against the open-source engine, check that it runs and load it in your browser.",
   },
   {
     icon: History,
     title: "Keep changing it",
-    body: "Every message edits the same game and saves a version you can go back to.",
+    body: "Every message will edit the same game and save a version you can go back to.",
   },
   {
     icon: Share2,
     title: "Share it",
-    body: "Publish to a public link. Anyone can play it, and signed-in players can remix it.",
+    body: "You will publish to a public link. Anyone will be able to play it, and signed-in players to remix it.",
   },
 ];
 
 export default function FeaturesSection() {
   return (
-    <Section id={ANCHORS.features} title="How it works">
+    <Section id={ANCHORS.features} title="How it will work">
       <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map(({ icon: Icon, title, body }) => (
           <li key={title}>

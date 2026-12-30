@@ -36,8 +36,8 @@ export default function HeroSection({ onStart, onGithub }: HeroSectionProps) {
             Describe it. Play it. Share it.
           </h1>
           <p className="max-w-160 text-body-lg text-text-secondary">
-            Type the game you want, pick a console style and play it in your
-            browser in minutes. Keep changing it by chatting.
+            The plan: type the game you want, pick a console style, play it in
+            your browser and keep changing it by chatting.
           </p>
           {/* A picture of the Studio composer, not a working control. */}
           <div inert className="w-full max-w-140">
@@ -68,7 +68,7 @@ export default function HeroSection({ onStart, onGithub }: HeroSectionProps) {
               href={`#${ANCHORS.arcade}`}
               className={buttonClasses("secondary", "md")}
             >
-              See what you can make
+              See the examples
             </a>
             <a
               href={GITHUB_URL}

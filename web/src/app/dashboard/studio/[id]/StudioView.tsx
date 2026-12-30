@@ -121,7 +121,8 @@ export default function StudioView({ projectId }: { projectId: string }) {
 
       {project.status === "in_review" ? (
         <Banner kind="info">
-          This game is in review. It gets its public link once it passes.
+          This game shows as in review. The demo does not publish it to a public
+          link.
         </Banner>
       ) : null}
       {project.status === "rejected" ? (

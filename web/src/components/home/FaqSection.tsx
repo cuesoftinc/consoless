@@ -9,37 +9,37 @@ export const FAQS = [
   {
     question: "Do I need to know how to code?",
     answer:
-      "No. You describe the game in plain language and change it by chatting. If you do code, you can read and edit the generated code and download the game as a project.",
+      "No. You will describe the game in plain language and change it by chatting. If you do code, you will be able to read and edit the generated code and download the game as a project.",
   },
   {
     question: "Is it free?",
     answer:
-      "The hosted service is free, with 20 generations a day. Self-hosting is free forever.",
+      "Yes. The demo is free, and the hosted service will be free with 20 generations a day. Self-hosting is free forever.",
   },
   {
     question: "Who owns the games I make?",
     answer:
-      "You do. The engine and the runtime are MIT-licensed, so you can keep building on your game anywhere.",
+      "You will. The engine and the runtime will be MIT-licensed, so you can keep building on your game anywhere.",
   },
   {
     question: "Can I make a copy of an existing game?",
     answer:
-      "No. Consoless does not copy named games, characters or console designs. Ask for one and you get an original game of the same kind instead.",
+      "No. Consoless will not copy named games, characters or console designs. Ask for one and you will get an original game of the same kind instead.",
   },
   {
-    question: "What kinds of games can I make?",
+    question: "What kinds of games will I be able to make?",
     answer:
-      "Stage one covers retro and 2D games: puzzles, platformers, shooters and top-down adventures. 3D games come in stage two, and installable desktop games in stage three.",
+      "None yet: this is a demo. Stage one will cover retro and 2D games: puzzles, platformers, shooters and top-down adventures. 3D games come in stage two, and installable desktop games in stage three.",
   },
   {
     question: "Who can use it?",
     answer:
-      "Anyone can play published games without an account. You need to be 16 or older to make games.",
+      "Anyone can look around the Arcade without an account. You need to be 16 or older to use the Studio.",
   },
   {
-    question: "Is it safe to play games other people made?",
+    question: "Will it be safe to play games other people made?",
     answer:
-      "Every game is checked before it is published. Games run in a sandbox on a separate address and cannot read your session, your cookies or your account.",
+      "That is the plan. Every game will be checked before it is published, and will run in a sandbox on a separate address where it cannot read your session, your cookies or your account.",
   },
 ] as const;
 

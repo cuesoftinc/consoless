@@ -50,8 +50,8 @@ export default function ArcadeSection() {
   return (
     <Section
       id={ANCHORS.arcade}
-      title="What you can make"
-      intro="Stage one covers retro and 2D games: puzzles, platformers, shooters and top-down adventures. Finished games are published to the Arcade, where anyone can play them."
+      title="What you will be able to make"
+      intro="Stage one will cover retro and 2D games: puzzles, platformers, shooters and top-down adventures. Finished games will be published to the Arcade, where anyone can play them. The pictures are examples, not games."
     >
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {EXAMPLES.map((example) => (

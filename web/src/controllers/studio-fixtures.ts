@@ -43,7 +43,7 @@ export function generation(overrides: Partial<Generation> = {}): Generation {
     attempt: 1,
     max_attempts: 3,
     reason_code: null,
-    message: "I built your game.",
+    message: "This is a sample reply.",
     version_id: "ver_1",
     requested_at: "2026-11-01T00:00:00.000Z",
     updated_at: "2026-11-01T00:00:00.000Z",

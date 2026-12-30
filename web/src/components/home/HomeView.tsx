@@ -6,6 +6,7 @@
  * from the home controller; the bands are render-only.
  */
 
+import DemoNotice from "@/components/ui/DemoNotice";
 import MarketingFooter from "@/components/ui/MarketingFooter";
 import MarketingNav from "@/components/ui/MarketingNav";
 import { PatternStrip } from "@/components/ui/PatternTile";
@@ -19,6 +20,7 @@ import FeaturesSection from "./FeaturesSection";
 import FinalCta from "./FinalCta";
 import HeroSection from "./HeroSection";
 import CommunitySection from "./CommunitySection";
+import { CONTAINER } from "./Section";
 import SelfHostSection from "./SelfHostSection";
 
 export default function HomeView() {
@@ -28,6 +30,9 @@ export default function HomeView() {
     <div className="flex min-h-screen flex-col bg-bg-base text-text-primary">
       <MarketingNav starCount={home.stars} onLinkClick={home.onNavLink} />
       <main id="main" tabIndex={-1} className="flex-1">
+        <div className={`${CONTAINER} pt-4`}>
+          <DemoNotice />
+        </div>
         <HeroSection onStart={home.onTryCloud} onGithub={home.onGithub} />
         <PatternStrip count={16} />
         <FeaturesSection />

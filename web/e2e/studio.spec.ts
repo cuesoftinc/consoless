@@ -160,7 +160,9 @@ test.describe("studio", () => {
     await code.fill("export default {\n  speed: 9,\n};\n");
     await page.getByRole("button", { name: "Save" }).click();
     await expect(
-      page.getByText("Your edit passed its checks and is a new version."),
+      page.getByText(
+        "Your edit is saved as a new version. The demo does not run it.",
+      ),
     ).toBeVisible({ timeout: 15_000 });
     await expect(
       page
@@ -180,7 +182,7 @@ test.describe("studio", () => {
     await expectNoViolations(page);
     await dialog.getByRole("button", { name: "Send for review" }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.getByText(/This game is in review/)).toBeVisible();
+    await expect(page.getByText(/This game shows as in review/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Publish" })).toBeDisabled();
   });
 

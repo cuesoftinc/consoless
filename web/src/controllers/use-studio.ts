@@ -230,7 +230,7 @@ export function useStudioController(projectId: string): StudioController {
       );
       setPublishOpen(false);
       addToast(
-        "Sent for review. We will publish it once it passes.",
+        "Shown as sent for review. The demo does not publish it.",
         "success",
       );
     } catch (error) {

@@ -36,7 +36,7 @@ export function ShareDialog({
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Share ${game.title}`}
-      description="Anyone with the link can play. No account is needed."
+      description="Anyone with the link can see this sample. It cannot be played yet."
       size="sm"
       footer={
         <>

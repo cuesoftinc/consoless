@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { expectNoViolations } from "./axe";
 
+const DEMO_NOTICE =
+  "This is a demo. Prompts do not make real games yet, games cannot be played yet, and nothing is published to a public link.";
+
 async function signIn(page: Page): Promise<void> {
   await page.goto("/signin");
   await page.getByRole("button", { name: "Continue with Google" }).click();
@@ -18,6 +21,13 @@ test("home renders and has zero critical axe violations", async ({ page }) => {
   ).toBeVisible();
   await expectNoViolations(page, ["critical"]);
 });
+
+for (const path of ["/", "/arcade", "/signin"]) {
+  test(`${path} says that this is a demo`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByTestId("demo-notice")).toHaveText(DEMO_NOTICE);
+  });
+}
 
 test("the dashboard sends signed-out visitors to sign in", async ({ page }) => {
   await page.goto("/dashboard/settings");
@@ -44,6 +54,7 @@ for (const route of dashboardRoutes) {
       page.getByRole("heading", { level: 1, name: route.heading }),
     ).toBeVisible();
     await expect(page.getByRole("navigation", { name: "App" })).toBeVisible();
+    await expect(page.getByTestId("demo-notice")).toHaveText(DEMO_NOTICE);
     await expectNoViolations(page, ["critical"]);
   });
 }

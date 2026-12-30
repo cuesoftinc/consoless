@@ -4,8 +4,7 @@ import ArcadeView from "./ArcadeView";
 
 export const metadata: Metadata = {
   title: "Arcade",
-  description:
-    "Play games people made on Consoless. No account is needed to play.",
+  description: "Sample games in the Consoless demo. They cannot be played yet.",
 };
 
 export default async function ArcadePage({

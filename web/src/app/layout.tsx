@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Consoless",
   },
   description:
-    "Describe a game and play it in your browser. Consoless is an open-source platform for making retro, 2D and 3D games by chatting.",
+    "A demo of an open-source platform for making retro, 2D and 3D games by chatting. Prompts do not make real games yet.",
 };
 
 export const viewport: Viewport = {

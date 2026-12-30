@@ -112,7 +112,8 @@ export default function ArcadeView({ fail = false }: { fail?: boolean }) {
       <header className="flex flex-col gap-1">
         <h1 className="text-heading-lg text-text-primary">Arcade</h1>
         <p className="text-body-md text-text-secondary">
-          Games people made on Consoless. Anyone can play, with no account.
+          Sample games with sample authors and play counts. They cannot be
+          played yet.
         </p>
       </header>
 

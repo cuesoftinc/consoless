@@ -62,7 +62,7 @@ export default function MyGamesView({ fail = false }: { fail?: boolean }) {
       <EmptyState
         icon={Gamepad2}
         title="No games yet"
-        body="Describe a game and play it in minutes."
+        body="Describe a game to see how the Studio will work."
         action={
           <Link href={NEW_GAME} className={buttonClasses("primary", "md")}>
             Make your first game

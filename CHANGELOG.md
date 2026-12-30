@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Every page says that Consoless is a demo and that prompts do not make real games yet, and the texts describe what is planned as planned.
 - README rewritten for the prompt-to-game direction.
 - Landing page copy describes making games instead of renting consoles; layouts are unchanged until the Figma designs land.
 - Leaderboard seed data uses original game names instead of trademarked titles.

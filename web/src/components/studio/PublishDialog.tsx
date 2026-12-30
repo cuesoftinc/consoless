@@ -27,7 +27,7 @@ export default function PublishDialog({
       open
       onOpenChange={(open) => !open && !publishing && onClose()}
       title={`Publish ${project.title}?`}
-      description={`Version ${version} is reviewed against the content rules first. Once it passes, the game gets a public link in the Arcade where anyone can play and remix it. The prompt that made it is shown on its page.`}
+      description={`The demo only shows this step: nothing gets a public link yet. Later, version ${version} will be reviewed against the content rules, and once it passes, anyone will be able to play and remix the game in the Arcade. The prompt that made it will be shown on its page.`}
       size="sm"
       footer={
         <>

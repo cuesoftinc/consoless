@@ -15,18 +15,20 @@ to the PRD requirements.
 ### Landing (`/`)
 
 [Current] Built in the web app. Sign-in happens at `/signin`; "Start
-building" and "Try Cloud" lead there.
+building" and "Try Cloud" lead there. Every page says at the top that Consoless
+is a demo and that prompts do not make real games yet; the notice goes when
+they do.
 
 | Band | Content | Refs |
 | --- | --- | --- |
 | Navigation | The shared marketing navigation: logo, Features, Consoles, Docs, the GitHub star badge (a neutral "Star" in TEST_MODE), the theme toggle, Sign in, Try Cloud. A menu button below 768px | — |
-| Hero | "Describe it. Play it. Share it.", a filled prompt input, three starter prompts, a handheld console frame. Calls to action: Start building, See what you can make, View on GitHub | MI-1 |
-| How it works (`#features`) | Describe it, Play it, Keep changing it, Share it | CON-001, CON-002, CON-006 |
+| Hero | "Describe it. Play it. Share it.", a filled prompt input, three starter prompts, a handheld console frame. Calls to action: Start building, See the examples, View on GitHub | MI-1 |
+| How it will work (`#features`) | Describe it, Play it, Keep changing it, Share it | CON-001, CON-002, CON-006 |
 | From a sentence to a game (`#example`) | A sample of the Studio chat beside a console frame | CON-001 |
 | Pick a look (`#consoles`) | The five Stage 1 console styles. Choosing one swaps the frame | CON-003 |
-| What you can make (`#arcade`) | Four example games with the prompt that would make each. Examples only: no authors or play counts until the Arcade has real games | CON-006 |
+| What you will be able to make (`#arcade`) | Four example games with the prompt that would make each. Examples only: no authors or play counts until the Arcade has real games | CON-006 |
 | Built in the open (`#developers`) | For contributors: the engine, the checks, console styles as data. GitHub, good first issues, the contributing guide | — |
-| Hosted, or run it yourself (`#self-host`) | The hosted service (free, 20 generations a day, S-21) and self-hosting ("Self-hosting is free forever"), then the commands to run it yourself in a copyable block with Docker Compose and npm tabs | — |
+| Hosted, or run it yourself (`#self-host`) | The hosted demo, the planned hosted service (free, 20 generations a day, S-21) and self-hosting ("Self-hosting is free forever"), then the commands to run it yourself in a copyable block with Docker Compose and npm tabs | — |
 | Community (`#community`) | A Discord card, the public roadmap and CueLABS™ | — |
 | Questions and answers (`#faq`) | Seven questions, one open at a time | — |
 | Final call to action | Start building, View on GitHub | — |

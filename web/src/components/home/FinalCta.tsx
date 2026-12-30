@@ -20,10 +20,10 @@ export default function FinalCta({ onStart, onGithub }: FinalCtaProps) {
           id="final-cta-heading"
           className="text-display-lg text-text-primary"
         >
-          Make your first game
+          Try the demo
         </h2>
         <p className="max-w-140 text-body-lg text-text-secondary">
-          Describe it in a sentence. Play it in minutes.
+          See how the Studio will work. It does not make real games yet.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link

@@ -10,7 +10,7 @@ export default function ExampleSection() {
     <Section
       id={ANCHORS.example}
       title="From a sentence to a game"
-      intro="The Studio puts the chat beside a live preview. Each version is type-checked and played for a few seconds before you see it."
+      intro="An example of how the Studio will look, with the chat beside a preview. Each version will be type-checked and played for a few seconds before you see it."
     >
       <div className="grid grid-cols-1 items-center gap-8 rounded-xl border border-border-default bg-bg-surface p-4 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="flex min-w-0 flex-col gap-4">

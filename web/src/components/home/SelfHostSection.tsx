@@ -36,7 +36,7 @@ export default function SelfHostSection({
     <Section
       id={ANCHORS.selfHost}
       title="Hosted, or run it yourself"
-      intro="The engine, the runtime and the game format are open-source. Use our hosted service, or run the whole platform on your own infrastructure."
+      intro="Everything we build is open-source. Try the hosted demo, or run the same demo on your own infrastructure."
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card className="items-start gap-4 p-8">
@@ -45,9 +45,8 @@ export default function SelfHostSection({
             Hosted by CueLABS™
           </h3>
           <p className="text-body-md text-text-secondary">
-            We run the AI generation, the checks, storage and publishing, so you
-            can start without setting anything up. The hosted service is free,
-            with 20 generations a day.
+            Today this is the demo, free to try. We will run the AI generation,
+            the checks, storage and publishing, free with 20 generations a day.
           </p>
           <Link
             href={SIGNIN_PATH}
@@ -61,8 +60,9 @@ export default function SelfHostSection({
           <Server aria-hidden className="h-6 w-6 text-accent-text" />
           <h3 className="text-heading-md text-text-primary">Self-hosted</h3>
           <p className="text-body-md text-text-secondary">
-            Your prompts, code and games stay on your own infrastructure, and
-            you bring your own model key. Self-hosting is free forever.
+            Today you can run the demo yourself. Your prompts, code and games
+            will stay on your own infrastructure, with your own model key.
+            Self-hosting is free forever.
           </p>
           <a
             href={DOCS_URL}

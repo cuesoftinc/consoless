@@ -68,7 +68,7 @@ export default function ConsolesSection({ onInteract }: ConsolesSectionProps) {
     <Section
       id={ANCHORS.consoles}
       title="Pick a look"
-      intro="A console style sets the frame, the resolution, the colours, the controls and the sound. Switch style at any time and the game stays the same."
+      intro="A console style will set the frame, the resolution, the colours, the controls and the sound. You will be able to switch style at any time and keep the same game."
     >
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div

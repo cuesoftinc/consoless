@@ -6,6 +6,7 @@
  */
 
 import Link from "next/link";
+import DemoNotice from "@/components/ui/DemoNotice";
 import GoogleAuthButton from "@/components/ui/GoogleAuthButton";
 import LogoPlaceholder from "@/components/ui/LogoPlaceholder";
 import { useAuthController } from "@/controllers/auth";
@@ -39,9 +40,10 @@ export default function SigninView() {
           <div className="flex flex-col gap-2 text-center">
             <h1 className="text-heading-lg">Sign in to start building</h1>
             <p className="text-body-md text-text-secondary">
-              Playing published games needs no account.
+              Looking around the Arcade needs no account.
             </p>
           </div>
+          <DemoNotice />
           {error ? (
             <p role="alert" className="text-body-sm text-danger-text">
               {error}

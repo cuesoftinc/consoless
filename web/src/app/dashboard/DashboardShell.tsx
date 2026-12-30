@@ -11,6 +11,7 @@ import AgeCheck from "@/components/dashboard/AgeCheck";
 import AppBar from "@/components/dashboard/AppBar";
 import Banner from "@/components/ui/Banner";
 import Button from "@/components/ui/Button";
+import DemoNotice from "@/components/ui/DemoNotice";
 import Skeleton from "@/components/ui/Skeleton";
 import { useAuthController, useRequireAuth } from "@/controllers/auth";
 import { MeProvider, useMe } from "@/controllers/me-context";
@@ -81,6 +82,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
         tabIndex={-1}
         className="mx-auto w-full max-w-312 flex-1 px-4 py-8 outline-none md:px-8"
       >
+        <DemoNotice className="mb-6" />
         {content}
       </main>
     </div>

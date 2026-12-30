@@ -7,7 +7,7 @@ import SigninView from "./SigninView";
 // its metadata is served.
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to Consoless with Google to start making games.",
+  description: "Sign in to the Consoless demo with Google.",
 };
 
 export default function SignInPage() {

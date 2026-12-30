@@ -126,7 +126,7 @@ describe("useCodeEditorController", () => {
     expect(onSaved).toHaveBeenCalledTimes(1);
     expect(result.current.editor.dirty).toBe(false);
     expect(result.current.toast.toasts.at(-1)?.message).toBe(
-      "Your edit passed its checks and is a new version.",
+      "Your edit is saved as a new version. The demo does not run it.",
     );
   });
 

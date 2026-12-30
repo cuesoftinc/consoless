@@ -145,7 +145,7 @@ function readyGeneration(
 }
 
 const FIRST_MESSAGE =
-  "I built your game. The arrow keys move and Space is the action button.";
+  "This is a sample reply. The demo does not build real games yet.";
 
 /** A project's Studio state, seeded from its version count on first use. */
 export function studioOf(state: UserState, project: Project): StudioState {
@@ -182,7 +182,7 @@ export function studioOf(state: UserState, project: Project): StudioState {
           project,
           first ? project.prompt : step.prompt,
           version,
-          first ? FIRST_MESSAGE : `Done. ${step.summary}.`,
+          first ? FIRST_MESSAGE : `Sample reply: ${step.summary}.`,
         ),
       );
     }
@@ -281,7 +281,7 @@ function settleGeneration(
     generation.version_id = version.id;
     generation.message = first
       ? FIRST_MESSAGE
-      : "Done. I changed the game as you asked.";
+      : "This is a sample reply. The demo does not change real games yet.";
     finish("ready");
   }
 }

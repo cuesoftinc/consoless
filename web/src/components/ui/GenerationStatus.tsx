@@ -67,13 +67,12 @@ function copy(
     case "generating":
       return {
         title: "Writing your game",
-        detail: "Step 1 of 2. This usually takes under a minute.",
+        detail: "Step 1 of 2. The demo only shows this step.",
       };
     case "checking":
       return {
         title: "Checking that it runs",
-        detail:
-          "Step 2 of 2. We type-check the game and play it for a few seconds.",
+        detail: "Step 2 of 2. The demo only shows this step.",
       };
     case "retrying":
       return {
@@ -86,7 +85,7 @@ function copy(
           version === undefined
             ? "Your game is ready"
             : `Version ${version} is ready`,
-        detail: "It passed its checks. Play it in the preview.",
+        detail: "The preview shows a sample picture, not a real game.",
       };
     case "failed":
       return {

@@ -12,17 +12,17 @@ const TOPICS = [
   {
     icon: Code,
     title: "A TypeScript engine",
-    body: "One runtime and one game format for 2D and 3D, with rendering kept behind the engine API. Every generated game is written against it, so people can read and change the code.",
+    body: "Planned: one runtime and one game format for 2D and 3D, with rendering kept behind the engine API. Every generated game will be written against it, so people can read and change the code.",
   },
   {
     icon: ShieldCheck,
     title: "Checked before it is shown",
-    body: "Each version is type-checked and played headlessly before anyone sees it. Games run in a sandbox on a separate address and cannot read your session.",
+    body: "Planned: each version is type-checked and played headlessly before anyone sees it. Games will run in a sandbox on a separate address and will not be able to read your session.",
   },
   {
     icon: Boxes,
     title: "Console styles as data",
-    body: "A style is a config file: frame, resolution, palette, controls and sound. Adding one needs no engine change.",
+    body: "Planned: a style is a config file with its frame, resolution, palette, controls and sound. Adding one will need no engine change.",
   },
 ];
 
@@ -40,7 +40,7 @@ export default function DevelopersSection({
     <Section
       id={ANCHORS.developers}
       title="Built in the open"
-      intro="Consoless is MIT-licensed. The web app is Next.js and TypeScript; the services are Go and Python."
+      intro="Consoless is MIT-licensed. The web app is Next.js and TypeScript; the services will be Go and Python."
     >
       <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {TOPICS.map(({ icon: Icon, title, body }) => (
